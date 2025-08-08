@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORAK - Your Time is Too Valuable to Wait</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            animation: gradientShift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 140, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-clock text-black text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-black">DORAK</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#features" class="text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-orange-500 text-sm font-medium">Features</a>
+                    <a href="#how-it-works" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent hover:border-gray-300 text-sm font-medium">How It Works</a>
+                    <a href="#testimonials" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent hover:border-gray-300 text-sm font-medium">Testimonials</a>
+                    <a href="#download" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-transparent hover:border-gray-300 text-sm font-medium">Download</a>
+                </div>
+                <div class="flex items-center">
+                    <button class="bg-orange-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="gradient-bg">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8 lg:flex lg:justify-between">
+            <div class="text-center lg:text-left lg:w-1/2">
+                <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl">
+                    <span class="block">Your Time is Too</span>
+                    <span class="block text-gray-400">Valuable to Wait</span>
+                </h1>
+                <p class="mt-3 max-w-md mx-auto text-lg text-gray-300 sm:text-xl md:mt-5 md:max-w-3xl">
+                    Crowdsourced real-time queue length reporting & virtual ticket holding for popular restaurants, clinics, DMVs, and more.
+                </p>
+                <div class="mt-10 sm:flex sm:justify-center lg:justify-start">
+                    <div class="rounded-md shadow">
+                        <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-black bg-white hover:bg-gray-100 md:py-4 md:text-lg md:px-10">
+                            <i class="fab fa-apple mr-2"></i> Download
+                        </a>
+                    </div>
+                    <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                        <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-500 hover:bg-indigo-600 md:py-4 md:text-lg md:px-10">
+                            <i class="fab fa-google-play mr-2"></i> Play Store
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 mt-12 lg:mt-0 flex justify-center">
+                <div class="bg-white p-4 rounded-xl shadow-2xl w-80 h-auto transform transition-all duration-500 hover:rotate-1 hover:shadow-3xl animate-float">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-800">Current Wait Times</h3>
+                        <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded-full">LIVE</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Sample location 1 -->
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-medium">DMV Downtown</h4>
+                                    <p class="text-xs text-gray-500">Last updated 5 min ago</p>
+                                </div>
+                                <span class="text-black font-bold">45 min</span>
+                            </div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-black h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sample location 2 -->
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-medium">City Health Clinic</h4>
+                                    <p class="text-xs text-gray-500">Last updated 2 min ago</p>
+                                </div>
+                                <span class="text-indigo-600 font-bold">30 min</span>
+                            </div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-orange-600 h-2 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sample location 3 -->
+                        <div class="pb-2">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-medium">Popular Diner</h4>
+                                    <p class="text-xs text-gray-500">Last updated 8 min ago</p>
+                                </div>
+                                <span class="text-indigo-600 font-bold">1h 15min</span>
+                            </div>
+                            <div class="mt-2 w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition duration-300">
+                        Reserve Your Spot
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="text-center">
+                    <p class="text-5xl font-extrabold text-black">10K+</p>
+                    <p class="mt-2 text-sm font-medium text-gray-500">ACTIVE USERS</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-5xl font-extrabold text-orange-600">500+</p>
+                    <p class="mt-2 text-sm font-medium text-gray-500">LOCATIONS</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-5xl font-extrabold text-indigo-600">95%</p>
+                    <p class="mt-2 text-sm font-medium text-gray-500">ACCURACY RATE</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-5xl font-extrabold text-indigo-600">2.5M</p>
+                    <p class="mt-2 text-sm font-medium text-gray-500">HOURS SAVED</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-orange-600 font-semibold tracking-wide uppercase">Features</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Reclaim Your Time
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Never waste another minute standing in line when you could be doing something more important.
+                </p>
+            </div>
+
+            <div class="mt-20">
+                <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
+                    <!-- Feature 1 -->
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-gray-800 text-white">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Live User-Updated Wait Times</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Get real-time queue length information reported by other users. Our community keeps you informed so you can plan accordingly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-orange-600 text-white">
+                            <i class="fas fa-ticket-alt text-xl"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Secure Remote Spot Reservation</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Pay a small fee to hold your place in line remotely. Arrive when it's your turn with our 15-minute grace period.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card bg-white p-8 rounded-xl shadow-md">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i class="fas fa-bell text-xl"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Smart Notifications</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Get alerts when your spot is coming up, when wait times change significantly, or when you should leave to arrive on time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div id="how-it-works" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Process</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    How DORAK Works
+                </p>
+            </div>
+
+            <div class="mt-16">
+                <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative pb-12">
+                        <div class="relative flex items-start">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-gray-800 text-white">
+                                <span class="text-xl font-bold">1</span>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Check Wait Times</h3>
+                                <p class="mt-2 text-base text-gray-500">
+                                    Browse real-time wait times for your destination, updated by our community of users.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pb-12">
+                        <div class="relative flex items-start">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                <span class="text-xl font-bold">2</span>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Reserve Your Spot</h3>
+                                <p class="mt-2 text-base text-gray-500">
+                                    Pay a small convenience fee to virtually hold your place in line. Your spot is secured!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative">
+                        <div class="relative flex items-start">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                <span class="text-xl font-bold">3</span>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Arrive & Enjoy</h3>
+                                <p class="mt-2 text-base text-gray-500">
+                                    Get notified when to leave. Arrive with a 15-minute grace period and skip the wait!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div id="testimonials" class="gradient-bg py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-gray-400 font-semibold tracking-wide uppercase">Testimonials</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    What Our Users Say
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg transform transition hover:scale-105 duration-300 hover:shadow-xl">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J.">
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900">Sarah J.</h3>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-gray-600">
+                        "I used to dread going to the DMV, but with DORAK I was in and out in 10 minutes! The wait time was accurate and I could run errands while holding my spot."
+                    </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T.">
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900">Michael T.</h3>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-gray-600">
+                        "As a busy professional, I can't afford to waste time in lines. DORAK has saved me countless hours at restaurants and clinics. Worth every penny!"
+                    </p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lisa M.">
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-medium text-gray-900">Lisa M.</h3>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-gray-600">
+                        "The virtual queue feature is a game-changer for parents. I can take my kids to the park instead of making them wait at the doctor's office. Brilliant!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div id="download" class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Ready to Reclaim Your Time?
+            </h2>
+            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                Download DORAK today and never waste another minute standing in line.
+            </p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="#" class="inline-flex items-center px-8 py-4 border border-transparent text-base font-medium rounded-lg shadow-lg text-white bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 transition-all duration-300 hover:shadow-xl">
+                    <i class="fab fa-apple mr-3 text-xl"></i> App Store
+                </a>
+                <a href="#" class="inline-flex items-center px-8 py-4 border border-transparent text-base font-medium rounded-lg shadow-lg text-white bg-gradient-to-r from-gray-800 to-gray-700 hover:from-gray-900 hover:to-gray-800 transition-all duration-300 hover:shadow-xl">
+                    <i class="fab fa-google-play mr-3 text-xl"></i> Google Play
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Product</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Features</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Pricing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Company</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">About</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Privacy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Terms</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Connect</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Twitter</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Facebook</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white text-base">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between">
+                <p class="text-gray-400 text-base">
+                    &copy; 2023 DORAK. All rights reserved.
+                </p>
+                <div class="mt-4 md:mt-0 flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for demo purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Simulate live wait time updates
+            const waitTimes = document.querySelectorAll('.text-indigo-600.font-bold');
+            setInterval(() => {
+                waitTimes.forEach(time => {
+                    const currentTime = parseInt(time.textContent.split(' ')[0]);
+                    const randomChange = Math.floor(Math.random() * 5) - 2; // -2 to +2
+                    const newTime = Math.max(5, currentTime + randomChange);
+                    time.textContent = newTime + (time.textContent.includes('h') ? 'h ' + (newTime % 60) + 'min' : ' min');
+                });
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
